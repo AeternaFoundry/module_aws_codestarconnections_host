@@ -7,6 +7,10 @@ Required:
     - provider_type
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - vpc_configuration (block):
         - security_group_ids (required)
         - subnet_ids (required)
@@ -19,6 +23,11 @@ EOT
     provider_endpoint = string
     provider_type     = string
     region            = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     vpc_configuration = optional(object({
       security_group_ids = set(string)
       subnet_ids         = set(string)
